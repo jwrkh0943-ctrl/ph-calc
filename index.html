@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en-PH" data-site="ph">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PSE stock transaction tax 0.1% calculator (CMEPA) — real cost of a trade</title>
+<meta name="description" content="Work out the real all-in cost of a PSE trade after the CMEPA cut the stock transaction tax from 0.6% to 0.1%: broker commission, 12% VAT, PSE and SCCP fees, break-even sell price, dividend tax and what the old rate would have cost.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/ph-calc/">
+<link rel="alternate" hreflang="en-PH" href="https://jwrkh0943-ctrl.github.io/ph-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSE Cost Lab">
+<meta property="og:title" content="PSE stock transaction tax calculator: 0.1% under CMEPA">
+<meta property="og:description" content="A ₱100,000 round trip used to cost ₱600 in stock transaction tax. Since 1 July 2025 it costs ₱100. See every fee on a buy and a sell, your break-even price, and your dividend tax.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/ph-calc/">
+<meta property="og:locale" content="en_PH">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='45' font-size='27' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{--brand:#123a6b;--brand-dark:#0e2f58;--brand-soft:#e8eef7;--accent:#a35b12;--accent-soft:#fdf2e3}
+  @media (prefers-color-scheme: dark){:root{--brand:#9dc0f0;--brand-dark:#7ea7dd;--brand-soft:#101c2c;--accent:#eab56b;--accent-soft:#2a2012}}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+  .badge b{color:var(--brand);font-weight:800}
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .stat-card .t{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .stat-card .v{font-size:25px;font-weight:820;letter-spacing:-.03em;margin-top:4px}
+  .stat-card .n{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .waterfall{margin-top:14px}
+  .waterfall .row{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .waterfall .row b{font-variant-numeric:tabular-nums}
+  .waterfall .row.total{border-bottom:0;font-weight:800;font-size:15px;padding-top:10px}
+  .pill{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"PSE trade cost and stock transaction tax calculator (CMEPA 2026)",
+  "url":"https://jwrkh0943-ctrl.github.io/ph-calc/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any browser",
+  "inLanguage":"en-PH",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},
+  "description":"Calculates the full cost of a Philippine Stock Exchange trade since the Capital Markets Efficiency Promotion Act cut the stock transaction tax from 0.6% to 0.1% on 1 July 2025: broker commission plus 12% VAT, PSE transaction fee, SCCP clearing fee, SEC fee, break-even sell price, annual savings and dividend withholding tax.",
+  "featureList":["Stock transaction tax 0.1% on the sell side (RA 12214)","Broker commission with 12% VAT","PSE transaction fee 0.005% plus VAT and SCCP 0.01%","Break-even sell price for a round trip","Annual trading volume and savings against the old 0.6% rate","Dividend withholding tax by residency","Unlisted-share capital gains tax note"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"PSE Cost Lab","item":"https://jwrkh0943-ctrl.github.io/ph-calc/"},
+    {"@type":"ListItem","position":2,"name":"PSE trade cost calculator","item":"https://jwrkh0943-ctrl.github.io/ph-calc/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is the stock transaction tax in the Philippines now?","acceptedAnswer":{"@type":"Answer","text":"Since 1 July 2025 the stock transaction tax is 0.1% of the gross selling price, down from 0.6%. Republic Act No. 12214, the Capital Markets Efficiency Promotion Act, was signed on 29 May 2025 and applies to transactions through the exchange made on or after 1 July 2025. The tax is charged to the seller only and is in lieu of the capital gains tax on listed shares."}},
+    {"@type":"Question","name":"Who pays the stock transaction tax?","acceptedAnswer":{"@type":"Answer","text":"The seller. The buying side pays no stock transaction tax. Your broker collects it and remits it to the BIR within five banking days, and submits a weekly return to the exchange secretary every Monday."}},
+    {"@type":"Question","name":"What other fees does a PSE trade carry?","acceptedAnswer":{"@type":"Answer","text":"Broker commission, which is negotiable but capped at 1.5% and commonly 0.25% for online accounts, plus 12% VAT on that commission; the PSE transaction fee of 0.005% plus VAT; and the SCCP clearing and settlement fee of 0.01%, which already includes VAT. The exchange illustration also shows an SEC fee of 0.005% under Section 35 of the Securities Regulation Code."}},
+    {"@type":"Question","name":"How much did CMEPA cut the cost of trading?","acceptedAnswer":{"@type":"Answer","text":"The stock transaction tax fell by 0.5 percentage points, from 0.6% to 0.1% of the selling value. On a ₱100,000 sale that is ₱500 less. Because the tax hits only the sell side, the saving per round trip equals 0.5% of the selling value."}},
+    {"@type":"Question","name":"Is there still a capital gains tax on shares?","acceptedAnswer":{"@type":"Answer","text":"Not on listed shares sold through the exchange: the stock transaction tax replaces it. Shares of a domestic corporation that are not listed and traded through the exchange are still subject to the 15% capital gains tax on the net gain, and sales by a dealer in securities are excluded from the stock transaction tax."}},
+    {"@type":"Question","name":"How much tax is withheld from dividends?","acceptedAnswer":{"@type":"Answer","text":"For a Filipino citizen or resident alien, 10% final withholding tax on cash dividends from a domestic corporation. A non-resident individual engaged in trade or business in the Philippines pays 20%, a non-resident individual not engaged in trade or business pays 25%, and a non-resident foreign corporation pays 30%."}},
+    {"@type":"Question","name":"Does the 0.1% rate apply to ETFs and other securities?","acceptedAnswer":{"@type":"Answer","text":"CMEPA extended the stock transaction tax so that it covers shares and other securities listed and traded through the local exchange, not only ordinary shares. Revenue Regulations No. 20-2025 also applies it to shares of a domestic corporation listed and traded through a foreign stock exchange, with the seller or an authorised representative collecting and remitting the tax within ten banking days."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="./"><span class="brand-mark">₱</span><span class="full">PSE Cost Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#calc" aria-current="page">Calculator</a>
+      <a href="#fees" class="opt">Fees</a>
+      <a href="#cmepa" class="opt">CMEPA</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>RA 12214 · effective 1 July 2025 · checked 4 December 2026</span>
+    <h1>A PSE trade now costs <span class="hl">0.1%</span> in stock transaction tax. Here is the rest of the bill.</h1>
+    <p class="lede">The Capital Markets Efficiency Promotion Act cut the tax from 0.6% to 0.1% — ₱500 less on every ₱100,000 sale. But commission, VAT, exchange and clearing fees still decide whether a trade makes money. Enter one trade and see the all-in cost, the break-even price and what the old rate would have taken.</p>
+    <div class="hero-meta">
+      <span>✅ Rates from PSE, BIR RR 20-2025 and RA 12214</span>
+      <span>🔒 Runs in your browser — nothing is sent</span>
+      <span>📊 Fees per side, not per year</span>
+    </div>
+    <div class="badge-row">
+      <span class="badge">STT <b>0.1%</b> seller only</span>
+      <span class="badge">Commission <b>0.25%</b> + 12% VAT</span>
+      <span class="badge">PSE <b>0.005%</b> + VAT</span>
+      <span class="badge">SCCP <b>0.01%</b></span>
+      <span class="badge">Old STT <b>0.6%</b></span>
+    </div>
+  </section>
+
+  <div class="answer" id="answer" aria-live="polite">
+    <div class="big"><small>Round-trip cost</small><span id="ansCost">—</span></div>
+    <div class="txt" id="ansText">Enter your shares and prices to see the full cost of buying and selling.</div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>One trade, every fee</h2>
+    <p class="sub">All amounts in pesos. The stock transaction tax is charged on the sale only.</p>
+
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <h2>Your trade</h2>
+        <p class="calc-sub">Online commission is usually 0.25%; the cap is 1.5% plus VAT.</p>
+
+        <div class="field">
+          <label for="shares">Number of shares</label>
+          <div class="input-row"><input id="shares" type="number" inputmode="numeric" min="0" step="100" value="10000"><span class="unit">shares</span></div>
+        </div>
+
+        <div class="field">
+          <label for="buy">Buying price <span class="hint">per share</span></label>
+          <div class="input-row"><input id="buy" type="number" inputmode="decimal" min="0" step="0.01" value="10"><span class="unit">₱ / share</span></div>
+        </div>
+
+        <div class="field">
+          <label for="sell">Selling price <span class="hint">per share</span></label>
+          <div class="input-row"><input id="sell" type="number" inputmode="decimal" min="0" step="0.01" value="11"><span class="unit">₱ / share</span></div>
+        </div>
+
+        <div class="field">
+          <label for="comm">Broker commission</label>
+          <div class="input-row"><input id="comm" type="number" inputmode="decimal" min="0" max="1.5" step="0.01" value="0.25"><span class="unit">% of value</span></div>
+          <div class="chips" data-target="comm">
+            <button class="chip" data-v="0.25" type="button">0.25% online</button>
+            <button class="chip" data-v="0.75" type="button">0.75% assisted</button>
+            <button class="chip" data-v="0" type="button">0% (no minimum)</button>
+          </div>
+          <div class="field-note">The SEC removed the minimum commission in April 2024, so a zero-commission promo is possible; 12% VAT still applies to the commission.</div>
+        </div>
+
+        <label class="check" for="sec"><input id="sec" type="checkbox" checked><span>Add the SEC / SRC fee of 0.005%<small>Shown in the PSE investor illustration on both the buy and the sell side.</small></span></label>
+        <label class="check" for="block"><input id="block" type="checkbox"><span>This is a block sale<small>Adds the SIPF contribution of 0.001% of the trade value.</small></span></label>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyBtn" type="button">Copy the breakdown</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+        <p class="field-note" style="margin-top:10px">Nothing is uploaded. The numbers stay in this tab.</p>
+      </div>
+
+      <div class="card result-card" id="result">
+        <div class="result-head">
+          <div class="rh-label">Net profit after every fee</div>
+          <div class="rh-value" id="bigNet">—</div>
+          <div class="rh-sub" id="bigSub">buy, sell, commission, VAT, PSE, SCCP and STT</div>
+          <span class="rh-pill" id="bigPill">—</span>
+        </div>
+        <div class="result-body">
+          <ul class="kpis">
+            <li class="kpi"><dt>Buy outlay</dt><dd id="kBuy">—</dd></li>
+            <li class="kpi"><dt>Sell proceeds</dt><dd id="kSell">—</dd></li>
+            <li class="kpi"><dt>Total fees &amp; tax</dt><dd id="kFees">—</dd></li>
+          </ul>
+
+          <table class="result-tbl">
+            <thead><tr><th>Line</th><th class="r">Buy</th><th class="r">Sell</th></tr></thead>
+            <tbody>
+              <tr><td>Trade value<small id="rValNote">10,000 × ₱10.00</small></td><td class="r" id="rValB">—</td><td class="r" id="rValS">—</td></tr>
+              <tr><td>Broker commission</td><td class="r" id="rCommB">—</td><td class="r" id="rCommS">—</td></tr>
+              <tr><td>VAT on commission<small>12%</small></td><td class="r" id="rVatB">—</td><td class="r" id="rVatS">—</td></tr>
+              <tr><td>PSE transaction fee<small>0.005% + 12% VAT</small></td><td class="r" id="rPseB">—</td><td class="r" id="rPseS">—</td></tr>
+              <tr><td>SCCP clearing fee<small>0.01%, VAT inclusive</small></td><td class="r" id="rSccpB">—</td><td class="r" id="rSccpS">—</td></tr>
+              <tr><td>SEC / SRC fee<small>0.005%</small></td><td class="r" id="rSecB">—</td><td class="r" id="rSecS">—</td></tr>
+              <tr><td>SIPF contribution<small>0.001%, block sales only</small></td><td class="r" id="rSipfB">—</td><td class="r" id="rSipfS">—</td></tr>
+              <tr><td>Stock transaction tax<small>0.1% of the selling value, seller only</small></td><td class="r" id="rSttB">—</td><td class="r" id="rSttS">—</td></tr>
+              <tr class="total"><td>Total</td><td class="r" id="rTotB">—</td><td class="r" id="rTotS">—</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout" id="calcNote">The break-even price and the CMEPA saving appear here.</div>
+
+          <div class="waterfall">
+            <div class="row"><span>Gross profit before fees</span><b id="wGross">—</b></div>
+            <div class="row"><span>All fees and taxes</span><b id="wFees">—</b></div>
+            <div class="row"><span>Stock transaction tax paid</span><b id="wStt">—</b></div>
+            <div class="row"><span>What 0.6% STT would have taken</span><b id="wOld">—</b></div>
+            <div class="row total"><span>Net profit</span><b id="wNet">—</b></div>
+          </div>
+        </div>
+        <div class="result-foot"><span>Per round trip</span><span>RA 12214 · RR 20-2025 · 4 Dec 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="volume">
+    <div class="prose">
+      <h2>What the cut is worth over a year of trading</h2>
+      <p>If you turn over a fixed amount each month, the saving is simply 0.5% of every peso you sell. Put in your monthly selling volume.</p>
+      <div class="calc-wrap" style="grid-template-columns:1fr">
+        <div class="card calc-card">
+          <div class="two-col">
+            <div class="field">
+              <label for="vol">Monthly selling volume</label>
+              <div class="input-row"><input id="vol" type="number" inputmode="numeric" min="0" step="10000" value="500000"><span class="unit">₱ / month</span></div>
+            </div>
+            <div class="field">
+              <label for="rounds">Round trips per month</label>
+              <div class="input-row"><input id="rounds" type="number" inputmode="numeric" min="0" step="1" value="4"><span class="unit">trades</span></div>
+            </div>
+          </div>
+          <div class="waterfall" id="volOut"></div>
+          <p class="field-note">Assumes the volume is sold in full each month and that the same amount is bought back. The tax applies to the sell side only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dividends">
+    <div class="prose">
+      <h2>Cash dividends and the 10% final tax</h2>
+      <p>Dividends are taxed separately from the trade. For a Filipino citizen or resident alien the final withholding tax on cash dividends from a domestic corporation is 10%.</p>
+      <div class="calc-wrap" style="grid-template-columns:1fr">
+        <div class="card calc-card">
+          <div class="two-col">
+            <div class="field">
+              <label for="dps">Dividend per share</label>
+              <div class="input-row"><input id="dps" type="number" inputmode="decimal" min="0" step="0.01" value="0.50"><span class="unit">₱ / share</span></div>
+            </div>
+            <div class="field">
+              <label for="res">Your residency</label>
+              <div class="input-row"><select id="res">
+                <option value="10" selected>Filipino / resident alien — 10%</option>
+                <option value="20">Non-resident, engaged in trade — 20%</option>
+                <option value="25">Non-resident, not engaged — 25%</option>
+                <option value="30">Non-resident foreign corporation — 30%</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="waterfall" id="divOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fees">
+    <div class="prose">
+      <h2>The fee schedule behind the numbers</h2>
+      <div class="tbl-wrap">
+        <table class="srctbl">
+          <thead><tr><th>Charge</th><th class="r">Rate</th><th>Charged to</th></tr></thead>
+          <tbody>
+            <tr><td>Stock transaction tax</td><td class="r">0.1%</td><td>Seller, on the gross selling price</td></tr>
+            <tr><td>Broker commission</td><td class="r">0.25% typical, 1.5% cap</td><td>Both sides, plus 12% VAT</td></tr>
+            <tr><td>PSE transaction fee</td><td class="r">0.005%</td><td>Both sides, plus 12% VAT</td></tr>
+            <tr><td>SCCP clearing and settlement</td><td class="r">0.01%</td><td>Both sides, VAT inclusive</td></tr>
+            <tr><td>SEC / SRC fee</td><td class="r">0.005%</td><td>Both sides, per the PSE illustration</td></tr>
+            <tr><td>SIPF contribution</td><td class="r">0.001%</td><td>Block sales</td></tr>
+            <tr><td>Dividend withholding tax</td><td class="r">10% / 20% / 25% / 30%</td><td>Depends on residency</td></tr>
+            <tr><td>Capital gains tax, unlisted shares</td><td class="r">15% of net gain</td><td>Seller, outside the exchange</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Commission is negotiable and the SEC removed the prescribed minimum in 2024, so a broker may charge less — or a flat fee on small trades. Check your broker's schedule, because a flat minimum can dominate a small order.</p>
+
+      <h3>What 0.1% against 0.6% means in pesos</h3>
+      <div class="tbl-wrap">
+        <table class="srctab" id="sttTbl">
+          <thead><tr><th>Selling value</th><th class="r">STT at 0.6%</th><th class="r">STT at 0.1%</th><th class="r">Saved</th></tr></thead>
+          <tbody id="sttBody"><tr><td colspan="4">Calculating …</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cmepa">
+    <div class="prose">
+      <h2>What CMEPA changed</h2>
+      <p>Republic Act No. 12214, the Capital Markets Efficiency Promotion Act, was signed on 29 May 2025, published on 4 June 2025, and took effect on 1 July 2025. The Philippine Stock Exchange marked the first trading day under the law on 1 July 2025.</p>
+      <ul class="bd-list">
+        <li><b>Stock transaction tax:</b> from 0.6% to 0.1% of the gross selling price, still charged to the seller and still in lieu of the capital gains tax on listed shares.</li>
+        <li><b>Wider coverage:</b> the tax now reaches shares and other securities listed and traded through the exchange, not just ordinary shares, and — under Revenue Regulations No. 20-2025 — shares of a domestic corporation listed and traded through a foreign exchange.</li>
+        <li><b>Collection:</b> the broker collects on local trades and remits within five banking days, with a weekly return to the exchange secretary every Monday. On foreign-exchange trades the seller, broker or an authorised representative remits within ten banking days.</li>
+        <li><b>What did not change:</b> the 12% VAT on commission and fees, the SCCP and PSE charges, the 10% dividend tax for residents, and the 15% capital gains tax on unlisted shares.</li>
+      </ul>
+      <div class="two-col">
+        <div class="stat-card">
+          <div class="t">Round trip on ₱100,000</div>
+          <div class="v">₱100 vs ₱600</div>
+          <div class="n">Stock transaction tax on the sale, before and after CMEPA. The other fees are unchanged.</div>
+        </div>
+        <div class="stat-card">
+          <div class="t">Where the friction was</div>
+          <div class="v">0.6% + 0.25%</div>
+          <div class="n">The PSE described the old tax plus the old minimum commission as the highest friction cost among the ASEAN-6 exchanges.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="prose">
+      <h2>Frequently asked</h2>
+      <div class="faq">
+        <details open><summary>Is the 0.1% charged when I buy too?</summary><p>No. The stock transaction tax is on the seller. A buy pays commission, VAT, the PSE fee, the SCCP fee and the SEC fee — not the STT.</p></details>
+        <details><summary>Why is my broker's charge slightly higher than 0.1%?</summary><p>Because the STT is only one line. Commission is usually the biggest line, and VAT is charged on the commission and on the PSE fee. On a ₱10,000 sell at 0.25% commission the total deduction is about 0.4%, not 0.1%.</p></details>
+        <details><summary>Does a round trip need more than 0.8% to break even?</summary><p>With 0.25% commission on both sides plus VAT and the other fees, a round trip costs roughly 0.75%–0.85% of the trade value. The calculator gives the exact break-even sell price for your inputs.</p></details>
+        <details><summary>Are gains on listed shares still reported?</summary><p>The STT is a transaction tax in lieu of the capital gains tax, so there is no separate CGT on a PSE sale. The gain still forms part of your income-tax picture if you are doing this as a business, and dividends are separately subject to final withholding tax.</p></details>
+        <details><summary>What about shares I bought before 1 July 2025?</summary><p>The rate applies to transactions made on or after 1 July 2025. A position bought earlier is taxed at 0.1% when you sell it now. Outstanding investments that had not matured kept the old treatment, but ordinary equities are taxed at the rate in force on the trade date.</p></details>
+        <details><summary>Is there a tax on the buy side in a block sale?</summary><p>No STT, but block sales add the SIPF contribution of 0.001% and may carry a different commission arrangement. The minimum block value is ₱20 million for a regular block sale.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="prose">
+      <h2>Sources</h2>
+      <ul class="bd-list">
+        <li><a href="https://documents.pse.com.ph/CircularOPSPDF/CN-2025-0028.pdf" rel="noopener">PSE Circular CN-2025-0028</a> – effectivity of RA 12214, STT from 0.6% to 0.1% for trades on or after 1 July 2025.</li>
+        <li><a href="https://www.pse.com.ph/investing-at-pse/" rel="noopener">PSE: Investing at PSE</a> – worked buy and sell examples, PSE fee 0.005% plus VAT, SCCP 0.01%, SEC fee 0.005%, dividend withholding table.</li>
+        <li><a href="https://taxresources-ph.com/library/rr-20-2025/" rel="noopener">Revenue Regulations No. 20-2025</a> – rate, base, dealers, collection and remittance deadlines.</li>
+        <li><a href="https://www.pse.com.ph/pbbm-leads-pse-bell-ringing-to-welcome-day-1-of-cmepa-law/" rel="noopener">PSE: Day 1 of CMEPA</a> – 1 July 2025 and the friction-cost comparison.</li>
+      </ul>
+      <p class="small">This is a calculator, not tax advice. Broker schedules differ; confirm the exact charges on your contract note. Rates checked 4 December 2026.</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark">₱</span><span class="full">PSE Cost Lab</span></a>
+        <p class="foot-note">Free calculators for Philippine investors. Everything runs in your browser.</p>
+      </div>
+      <div>
+        <h3>More tools</h3>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/microcalc/">Fee and margin calculators</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">Business calculators</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Info</h3>
+        <ul><li><a href="privacy.html">Privacy</a></li><li><a href="#sources">Sources</a></li></ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 PSE Cost Lab · Rates checked 4 December 2026 · Not affiliated with the PSE, SEC or BIR.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var peso = new Intl.NumberFormat('en-PH', {style:'currency', currency:'PHP', minimumFractionDigits:2, maximumFractionDigits:2});
+  var peso0 = new Intl.NumberFormat('en-PH', {style:'currency', currency:'PHP', maximumFractionDigits:0});
+  function p(x){ return peso.format(x); }
+  function p0(x){ return peso0.format(x); }
+
+  var VAT = 0.12;
+  var STT = 0.001;
+  var OLD_STT = 0.006;
+  var PSE_FEE = 0.00005;
+  var SCCP_FEE = 0.0001;
+  var SEC_FEE = 0.00005;
+  var SIPF = 0.00001;
+
+  function readInputs(){
+    return {
+      shares: Math.max(0, +$('shares').value || 0),
+      buy: Math.max(0, +$('buy').value || 0),
+      sell: Math.max(0, +$('sell').value || 0),
+      comm: Math.max(0, Math.min(1.5, +$('comm').value || 0)) / 100,
+      sec: $('sec').checked,
+      block: $('block').checked
+    };
+  }
+
+  function side(value, o, isSell){
+    var comm = value * o.comm;
+    var vat = comm * VAT;
+    var pse = value * PSE_FEE * (1 + VAT);
+    var sccp = value * SCCP_FEE;
+    var sec = o.sec ? value * SEC_FEE : 0;
+    var sipf = o.block ? value * SIPF : 0;
+    var stt = isSell ? value * STT : 0;
+    var total = comm + vat + pse + sccp + sec + sipf + stt;
+    return {value:value, comm:comm, vat:vat, pse:pse, sccp:sccp, sec:sec, sipf:sipf, stt:stt, total:total,
+            rate: value > 0 ? total / value : 0};
+  }
+
+  function compute(o){
+    var bv = o.shares * o.buy;
+    var sv = o.shares * o.sell;
+    var b = side(bv, o, false);
+    var s = side(sv, o, true);
+    var buyOutlay = bv + b.total;
+    var sellProceeds = sv - s.total;
+    var gross = sv - bv;
+    var fees = b.total + s.total;
+    var net = sellProceeds - buyOutlay;
+    var oldStt = sv * OLD_STT;
+    var saving = oldStt - s.stt;
+    var oldNet = net - saving;
+    return {b:b, s:s, buyOutlay:buyOutlay, sellProceeds:sellProceeds, gross:gross, fees:fees, net:net,
+            oldStt:oldStt, saving:saving, oldNet:oldNet,
+            returnPct: buyOutlay > 0 ? net / buyOutlay * 100 : 0,
+            costPct: sv > 0 ? fees / sv * 100 : 0};
+  }
+
+  function breakEven(o){
+    // price at which sell proceeds equal the buy outlay
+    var buyOutlay = compute({shares:o.shares, buy:o.buy, sell:o.buy, comm:o.comm, sec:o.sec, block:o.block}).buyOutlay;
+    var perShareFees = o.comm * (1 + VAT) + PSE_FEE * (1 + VAT) + SCCP_FEE + (o.sec ? SEC_FEE : 0) + (o.block ? SIPF : 0) + STT;
+    var denom = o.shares * (1 - perShareFees);
+    return denom > 0 ? buyOutlay / denom : 0;
+  }
+
+  function render(){
+    var o = readInputs(), c = compute(o);
+    var be = breakEven(o);
+    var gain = c.net >= 0;
+
+    $('ansCost').textContent = p(c.fees) + ' · ' + c.costPct.toFixed(2) + '%';
+    $('ansText').innerHTML = 'Buying costs <b>' + p(c.b.total) + '</b> on top of the trade value and selling deducts <b>' + p(c.s.total)
+      + '</b>. You need a selling price of at least <b>' + p(be) + '</b> per share just to get your money back'
+      + ' — CMEPA saves you <b>' + p(c.saving) + '</b> against the old 0.6% rate.';
+
+    $('bigNet').textContent = (gain ? '+' : '−') + p(Math.abs(c.net));
+    $('bigSub').textContent = gain ? 'net profit after all fees · ' + c.returnPct.toFixed(2) + '% on the buy outlay'
+                                   : 'net loss after all fees · ' + c.returnPct.toFixed(2) + '% on the buy outlay';
+    $('bigPill').textContent = 'Break-even ' + p(be) + '/share';
+
+    $('kBuy').textContent = p(c.buyOutlay);
+    $('kSell').textContent = p(c.sellProceeds);
+    $('kFees').textContent = p(c.fees);
+
+    $('rValNote').textContent = o.shares.toLocaleString('en-PH') + ' × ' + p(o.buy) + ' / ' + p(o.sell);
+    $('rValB').textContent = p(c.b.value);
+    $('rValS').textContent = p(c.s.value);
+    $('rCommB').textContent = p(c.b.comm);
+    $('rCommS').textContent = p(c.s.comm);
+    $('rVatB').textContent = p(c.b.vat);
+    $('rVatS').textContent = p(c.s.vat);
+    $('rPseB').textContent = p(c.b.pse);
+    $('rPseS').textContent = p(c.s.pse);
+    $('rSccpB').textContent = p(c.b.sccp);
+    $('rSccpS').textContent = p(c.s.sccp);
+    $('rSecB').textContent = p(c.b.sec);
+    $('rSecS').textContent = p(c.s.sec);
+    $('rSipfB').textContent = p(c.b.sipf);
+    $('rSipfS').textContent = p(c.s.sipf);
+    $('rSttB').textContent = '—';
+    $('rSttS').textContent = p(c.s.stt);
+    $('rTotB').textContent = p(c.b.total);
+    $('rTotS').textContent = p(c.s.total);
+
+    $('calcNote').innerHTML = 'The sale pays <b>' + p(c.s.stt) + '</b> in stock transaction tax at 0.1%. At the old 0.6% it would have been <b>'
+      + p(c.oldStt) + '</b> — a saving of ' + p(c.saving) + ' on this trade.';
+
+    $('wGross').textContent = p(c.gross);
+    $('wFees').textContent = '−' + p(c.fees);
+    $('wStt').textContent = p(c.s.stt);
+    $('wOld').textContent = p(c.oldStt);
+    $('wNet').textContent = (gain ? '+' : '−') + p(Math.abs(c.net));
+
+    renderVolume();
+    renderDividend();
+    renderSttTable();
+  }
+
+  function renderVolume(){
+    var vol = Math.max(0, +$('vol').value || 0);
+    var rounds = Math.max(0, +$('rounds').value || 0);
+    var annual = vol * 12;
+    var stt = annual * STT;
+    var old = annual * OLD_STT;
+    var saved = old - stt;
+    var perTrade = rounds > 0 ? stt / (rounds * 12) : 0;
+    $('volOut').innerHTML =
+      '<div class="row"><span>Annual selling volume</span><b>' + p0(annual) + '</b></div>' +
+      '<div class="row"><span>Stock transaction tax at 0.1%</span><b>' + p(stt) + '</b></div>' +
+      '<div class="row"><span>At the old 0.6%</span><b>' + p(old) + '</b></div>' +
+      '<div class="row"><span>Saved per year</span><b>' + p(saved) + '</b></div>' +
+      '<div class="row"><span>Average STT per trade</span><b>' + p(perTrade) + '</b></div>' +
+      '<div class="row total"><span>Monthly saving</span><b>' + p(saved / 12) + '</b></div>';
+  }
+
+  function renderDividend(){
+    var shares = Math.max(0, +$('shares').value || 0);
+    var dps = Math.max(0, +$('dps').value || 0);
+    var rate = +$('res').value / 100;
+    var gross = shares * dps;
+    var tax = gross * rate;
+    $('divOut').innerHTML =
+      '<div class="row"><span>Gross dividends</span><b>' + p(gross) + '</b></div>' +
+      '<div class="row"><span>Final withholding tax at ' + (rate * 100) + '%</span><b>−' + p(tax) + '</b></div>' +
+      '<div class="row total"><span>Net dividends</span><b>' + p(gross - tax) + '</b></div>';
+  }
+
+  function renderSttTable(){
+    var rows = '', sizes = [10000, 50000, 100000, 500000, 1000000, 5000000];
+    sizes.forEach(function(v){
+      rows += '<tr><td>' + p0(v) + '</td><td class="r">' + p(v * OLD_STT) + '</td><td class="r">' + p(v * STT) + '</td><td class="r">' + p(v * (OLD_STT - STT)) + '</td></tr>';
+    });
+    $('sttBody').innerHTML = rows;
+  }
+
+  ['shares','buy','sell','comm','sec','block','vol','rounds','dps','res'].forEach(function(id){
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  document.querySelectorAll('.chips').forEach(function(box){
+    var target = box.getAttribute('data-target');
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if (!b) return;
+      $(target).value = b.getAttribute('data-v');
+      box.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      render();
+    });
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    $('shares').value = 10000; $('buy').value = 10; $('sell').value = 11; $('comm').value = 0.25;
+    $('sec').checked = true; $('block').checked = false;
+    document.querySelectorAll('.chip').forEach(function(b){ b.classList.remove('is-on'); });
+    render();
+  });
+
+  $('copyBtn').addEventListener('click', function(){
+    var o = readInputs(), c = compute(o), be = breakEven(o);
+    var lines = [
+      'PSE trade cost — CMEPA 0.1% STT',
+      o.shares.toLocaleString('en-PH') + ' shares · buy ' + p(o.buy) + ' · sell ' + p(o.sell) + ' · commission ' + (o.comm * 100).toFixed(2) + '%',
+      'Buy outlay: ' + p(c.buyOutlay),
+      'Sell proceeds: ' + p(c.sellProceeds),
+      'Total fees and taxes: ' + p(c.fees),
+      'Stock transaction tax: ' + p(c.s.stt) + ' (0.6% would be ' + p(c.oldStt) + ')',
+      'Net profit: ' + p(c.net),
+      'Break-even sell price: ' + p(be),
+      'Checked 4 December 2026 · jwrkh0943-ctrl.github.io/ph-calc/'
+    ];
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        $('copyBtn').textContent = 'Copied';
+        setTimeout(function(){ $('copyBtn').textContent = 'Copy the breakdown'; }, 1800);
+      });
+    } else {
+      window.prompt('Copy this', text);
+    }
+  });
+
+  window.PHCalc = {compute: compute, breakEven: breakEven, side: side, FEES:{STT:STT, OLD_STT:OLD_STT, PSE:PSE_FEE, SCCP:SCCP_FEE, SEC:SEC_FEE, SIPF:SIPF, VAT:VAT}};
+
+  var q = new URLSearchParams(location.search);
+  ['shares','buy','sell','comm'].forEach(function(k){ if (q.get(k)) $(k).value = q.get(k); });
+  render();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+  data-lang="en"
+  data-report-target="#result"
+  data-cta-href="https://jwrkh0943-ctrl.github.io/microcalc/"
+  data-cta-label="More fee calculators"
+  data-cta-note="No sign-up, browser-only"></script>
+</body>
+</html>
