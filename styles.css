@@ -13,7 +13,9 @@
   --num:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
-  html{--bg:#0b1117;--bg-soft:#111a22;--card:#131d26;--card-2:#16222c;
+  /* 페이지마다 자기 :root 에 브랜드 색을 다시 선언하므로(특이도 0,1,0) 다크 값이 덮인다.
+     html:root(0,1,1)로 올려 페이지 선언 순서와 무관하게 다크 팔레트가 이기게 한다. */
+  html:root{--bg:#0b1117;--bg-soft:#111a22;--card:#131d26;--card-2:#16222c;
     --ink:#eef3f7;--ink-2:#c8d3dd;--sub:#93a2b0;--line:#22303c;--line-strong:#314456;
     --brand:#9fc6b4;--brand-dark:#7eae99;--brand-soft:#14231b;
     --accent:#e9b45f;--accent-soft:#2c2114;
