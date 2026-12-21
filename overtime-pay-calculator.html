@@ -154,7 +154,7 @@ footer.site{margin-top:40px;border-top:1px solid var(--line);background:var(--ca
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Philippines overtime and night differential calculator 2026","url":"https://rulecalc.io/ph-calc/overtime-pay-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any browser","inLanguage":"en-PH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Calculates Philippine overtime pay under the Labour Code: hourly rate from monthly basic × 12 ÷ 261 ÷ 8, 125% ordinary overtime, 130% and 169% rest day rates, 130% and 169% special day rates, 200% and 260% regular holiday rates, and the 10% night shift differential.","featureList":["Daily rate × 12 ÷ 261","125% ordinary overtime","Rest day 130% and 169%","Regular holiday 200% and 260%","Night differential 10%","Premium stacking"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PH Cost Lab","item":"https://rulecalc.io/ph-calc/"},{"@type":"ListItem","position":2,"name":"Philippine overtime, holiday and night pay","item":"https://rulecalc.io/ph-calc/overtime-pay-calculator.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is overtime pay computed in the Philippines?","acceptedAnswer":{"@type":"Answer","text":"Get the hourly rate: monthly basic × 12 ÷ 261 ÷ 8. Overtime on an ordinary day pays 125% of that rate. On ₱25,000 a month the daily rate is ₱1,149.43, the hourly rate ₱143.68, and an overtime hour ₱179.60."}},{"@type":"Question","name":"What is the night differential rate?","acceptedAnswer":{"@type":"Answer","text":"10% of the hourly rate for every hour worked between 10pm and 6am, paid on top of the ordinary rate, overtime and any holiday premium. On an hourly rate of ₱143.68 the differential is ₱14.37 an hour."}},{"@type":"Question","name":"Is overtime allowed every day?","acceptedAnswer":{"@type":"Answer","text":"Overtime is voluntary and cannot be compelled, except in emergencies and a few listed cases. Employees may refuse it, and habitual overtime should be reflected in the staffing, not treated as part of the job."}},{"@type":"Question","name":"Do holiday premiums build on each other?","acceptedAnswer":{"@type":"Answer","text":"Yes. A regular holiday that falls on a rest day pays 260% for the first eight hours, and overtime on it pays 338%. A special day on a rest day pays 150% and 195% for overtime."}},{"@type":"Question","name":"Are managerial employees entitled to overtime?","acceptedAnswer":{"@type":"Answer","text":"No. Managerial employees are excluded from the overtime and night differential provisions of the Labour Code, as are some field personnel and workers paid by results under the exemptions in the implementing rules."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is overtime pay computed in the Philippines?","acceptedAnswer":{"@type":"Answer","text":"Get the hourly rate: monthly basic × 12 ÷ 261 ÷ 8. Overtime on an ordinary day pays 125% of that rate. On ₱25,000 a month the daily rate is ₱1,149.43, the hourly rate ₱143.68, and an overtime hour ₱179.60."}},{"@type":"Question","name":"What is the night differential rate?","acceptedAnswer":{"@type":"Answer","text":"10% of the hourly rate for every hour worked between 10pm and 6am, paid on top of the ordinary rate, overtime and any holiday premium. On an hourly rate of ₱143.68 the differential is ₱14.37 an hour."}},{"@type":"Question","name":"Is overtime allowed every day?","acceptedAnswer":{"@type":"Answer","text":"Overtime is voluntary and cannot be compelled, except in emergencies and a few listed cases. Employees may refuse it, and habitual overtime should be reflected in the staffing, not treated as part of the job."}},{"@type":"Question","name":"Do holiday premiums build on each other?","acceptedAnswer":{"@type":"Answer","text":"Yes. A regular holiday that falls on a rest day pays 260% for the first eight hours, and overtime on it pays 338%. A special day on a rest day pays 150% and 195% for overtime."}},{"@type":"Question","name":"Are managerial employees entitled to overtime?","acceptedAnswer":{"@type":"Answer","text":"No. Managerial employees are excluded from the overtime and night differential provisions of the Labour Code, as are some field personnel and workers paid by results under the exemptions in the implementing rules."}},{"@type":"Question","name":"Is night differential added on top of holiday overtime?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 10% night differential is computed on the ordinary hourly rate (monthly basic × 12 ÷ 261 ÷ 8) and added for each hour actually worked between 10pm and 6am, even when that hour also carries a rest-day, special-day or regular-holiday premium. In Case C above, 6 night hours add ₱120.69 on a ₱201.15 hourly rate."}},{"@type":"Question","name":"What is the overtime rate on a special non-working day that falls on a rest day?","acceptedAnswer":{"@type":"Answer","text":"150% for the first 8 hours and 195% beyond 8 hours (150% × 130%). A regular holiday on a rest day is 260% for the first 8 hours and 338% for overtime."}},{"@type":"Question","name":"Does overtime pay count toward 13th month pay?","acceptedAnswer":{"@type":"Answer","text":"No. 13th month pay is based on the basic salary earned during the calendar year, not on overtime, holiday premiums or night differential. Those are paid separately and still belong on your payslip."}},{"@type":"Question","name":"Why does my payslip use 30 days while this calculator uses 261?","acceptedAnswer":{"@type":"Answer","text":"For a monthly-paid employee, DOLE's 261-day factor converts the monthly basic salary into the daily rate used for overtime and premium pay (monthly × 12 ÷ 261). The ÷30 shortcut is used for some absence and benefit computations, not as the overtime hourly base."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -290,13 +290,61 @@ footer.site{margin-top:40px;border-top:1px solid var(--line);background:var(--ca
   </section>
 
 
-  <section class="section faq" id="faq">
+  
+  <section class="section" id="worked-2026">
+    <h2>Three 2026 payslips, worked end to end</h2>
+    <p class="sub">The same DOLE formulas the calculator uses: daily rate = monthly basic × 12 ÷ 261, hourly rate = daily ÷ 8. Enter these numbers above and the rows match.</p>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Case</th><th>Monthly basic</th><th>Daily / hourly</th><th>Hours entered</th><th>Pay for those hours</th></tr></thead>
+        <tbody>
+          <tr><td>A · 10 overtime hours on ordinary days</td><td>₱25,000</td><td>₱1,149.43 / ₱143.68</td><td>10 × 125%</td><td>₱1,795.98</td></tr>
+          <tr><td>B · rest day: 8 hours + 2 overtime</td><td>₱18,000</td><td>₱827.59 / ₱103.45</td><td>8 × 130% + 2 × 169%</td><td>₱1,425.52</td></tr>
+          <tr><td>C · regular holiday: 8 hours + 2 overtime + 6 night hours</td><td>₱35,000</td><td>₱1,609.20 / ₱201.15</td><td>8 × 200% + 2 × 260% + 6 × 10%</td><td>₱4,385.07</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Case B: ₱1,075.86 (8 × ₱103.45 × 1.30) + ₱349.66 (2 × ₱103.45 × 1.69). Case C: ₱3,218.39 + ₱1,045.98 + ₱120.69 night differential = ₱4,385.07. Night differential is 10% of the ordinary hourly rate for each hour actually worked between 10pm and 6am, whatever the day type.</p>
+
+    <h2 style="margin-top:24px">The 2026 rules and their legal basis</h2>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Rule</th><th>Rate / value</th><th>Legal basis</th><th>Official source</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly-paid daily rate</td><td>Monthly basic × 12 ÷ 261; hourly = daily ÷ 8</td><td>Labor Code Art. 87; DOLE 261-day factor</td><td><a href="https://nwpc.dole.gov.ph/bwc-handbook-workers-statutory-monetary-benefits/" rel="noopener nofollow" target="_blank">DOLE/NWPC handbook</a></td></tr>
+          <tr><td>Ordinary-day overtime</td><td>125% of hourly rate</td><td>Labor Code Art. 87</td><td><a href="https://www.dole.gov.ph/" rel="noopener nofollow" target="_blank">DOLE</a></td></tr>
+          <tr><td>Rest day</td><td>130% first 8 hours; 169% overtime</td><td>Labor Code Arts. 87, 91–94</td><td><a href="https://bwc.dole.gov.ph/" rel="noopener nofollow" target="_blank">DOLE BWC</a></td></tr>
+          <tr><td>Regular holiday</td><td>200% first 8 hours; 260% overtime; 260% / 338% if on a rest day</td><td>Labor Code Art. 94</td><td><a href="https://bwc.dole.gov.ph/" rel="noopener nofollow" target="_blank">DOLE BWC</a></td></tr>
+          <tr><td>Night differential</td><td>+10% of hourly rate, 10pm–6am, on any day type</td><td>Labor Code Art. 86</td><td><a href="https://www.dole.gov.ph/" rel="noopener nofollow" target="_blank">DOLE</a></td></tr>
+          <tr><td>Managerial employees</td><td>Outside overtime and night differential coverage</td><td>Labor Code Art. 82; implementing rules</td><td><a href="https://nwpc.dole.gov.ph/bwc-handbook-workers-statutory-monetary-benefits/" rel="noopener nofollow" target="_blank">DOLE/NWPC handbook</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Official sources checked 21 December 2026. Statutory rates only — regional minimum wages and company agreements are separate.</p>
+
+    <div class="callout warn"><b>Six mistakes that shrink a Philippine payslip.</b>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li><b>Dividing monthly basic by 30.</b> For overtime and premium pay a monthly-paid employee uses × 12 ÷ 261, then ÷ 8 for the hourly rate.</li>
+        <li><b>Adding premiums instead of multiplying them.</b> A regular holiday on a rest day is 200% × 130% = 260%, and overtime on it is 338%.</li>
+        <li><b>Charging night differential at 10% of the already-premium rate.</b> It is a flat 10% of the ordinary hourly rate, paid only for hours actually worked at night.</li>
+        <li><b>Using take-home pay as the base.</b> Compute on basic salary, not the amount left after loans, absences or deductions.</li>
+        <li><b>Missing the special-day tiers.</b> A special non-working day on a rest day pays 150% for the first 8 hours and 195% beyond; a double holiday pays 300% and 390%.</li>
+        <li><b>Assuming every employee is covered.</b> Managerial employees and some field or output-paid workers are outside the overtime and night differential rules.</li>
+      </ul>
+    </div>
+  </section>
+<section class="section faq" id="faq">
     <h2>Frequently asked questions</h2>
     <details><summary>How is overtime pay computed in the Philippines?</summary><div class="ans"><p>Get the hourly rate: monthly basic × 12 ÷ 261 ÷ 8. Overtime on an ordinary day pays 125% of that rate. On ₱25,000 a month the daily rate is ₱1,149.43, the hourly rate ₱143.68, and an overtime hour ₱179.60.</p></div></details>
 <details><summary>What is the night differential rate?</summary><div class="ans"><p>10% of the hourly rate for every hour worked between 10pm and 6am, paid on top of the ordinary rate, overtime and any holiday premium. On an hourly rate of ₱143.68 the differential is ₱14.37 an hour.</p></div></details>
 <details><summary>Is overtime allowed every day?</summary><div class="ans"><p>Overtime is voluntary and cannot be compelled, except in emergencies and a few listed cases. Employees may refuse it, and habitual overtime should be reflected in the staffing, not treated as part of the job.</p></div></details>
 <details><summary>Do holiday premiums build on each other?</summary><div class="ans"><p>Yes. A regular holiday that falls on a rest day pays 260% for the first eight hours, and overtime on it pays 338%. A special day on a rest day pays 150% and 195% for overtime.</p></div></details>
 <details><summary>Are managerial employees entitled to overtime?</summary><div class="ans"><p>No. Managerial employees are excluded from the overtime and night differential provisions of the Labour Code, as are some field personnel and workers paid by results under the exemptions in the implementing rules.</p></div></details>
+<details><summary>Is night differential added on top of holiday overtime?</summary><div class="ans"><p>Yes. The 10% night differential is computed on the ordinary hourly rate (monthly basic × 12 ÷ 261 ÷ 8) and added for each hour actually worked between 10pm and 6am, even when that hour also carries a rest-day, special-day or regular-holiday premium. In Case C above, 6 night hours add ₱120.69 on a ₱201.15 hourly rate.</p></div></details>
+<details><summary>What is the overtime rate on a special non-working day that falls on a rest day?</summary><div class="ans"><p>150% for the first 8 hours and 195% beyond 8 hours (150% × 130%). A regular holiday on a rest day is 260% for the first 8 hours and 338% for overtime.</p></div></details>
+<details><summary>Does overtime pay count toward 13th month pay?</summary><div class="ans"><p>No. 13th month pay is based on the basic salary earned during the calendar year, not on overtime, holiday premiums or night differential. Those are paid separately and still belong on your payslip.</p></div></details>
+<details><summary>Why does my payslip use 30 days while this calculator uses 261?</summary><div class="ans"><p>For a monthly-paid employee, DOLE&#x27;s 261-day factor converts the monthly basic salary into the daily rate used for overtime and premium pay (monthly × 12 ÷ 261). The ÷30 shortcut is used for some absence and benefit computations, not as the overtime hourly base.</p></div></details>
+
   </section>
 
   <section class="section">
